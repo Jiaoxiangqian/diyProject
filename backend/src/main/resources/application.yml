@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/diy_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: status
+      logic-not-delete-value: 1
+      logic-delete-value: 0
+
+jwt:
+  secret: your-jwt-secret-key-at-least-32-characters-long
+  expire: 604800000  # 7天，单位毫秒
+logging:
+  level:
+    root: WARN   # 只显示警告及以上级别
+    com.example.backend: INFO  # 自己的包保持 INFO 显示业务日志

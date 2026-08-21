@@ -1,0 +1,5 @@
+export * from '@/modules/user'
+export * from '@/modules/goods'  
+export * from '@/modules/cart'  
+export * from '@/modules/order'
+export * from '@/modules/diy'  
